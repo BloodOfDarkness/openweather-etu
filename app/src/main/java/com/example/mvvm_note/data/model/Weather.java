@@ -30,4 +30,9 @@ public class Weather {
         return (weather == null || weather.isEmpty())
                 ? "" : weather.get(0).getDescription();
     }
+
+    public String getIcone() {
+        return (weather == null || weather.isEmpty() || weather.get(0).getIcone() == null)
+                ? "" : weather.get(0).getIcone();
+    }
 }

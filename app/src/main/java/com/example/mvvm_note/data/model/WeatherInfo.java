@@ -8,5 +8,10 @@ public class WeatherInfo {
     private String description;
 
     public String getDescription() { return description; }
+
+    @Json(name = "icon")
+    private String icone;
+
+    public String getIcone() { return icone; }
 }
 

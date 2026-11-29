@@ -11,6 +11,7 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.NavDirections;
 import androidx.navigation.fragment.NavHostFragment;
 
+import com.bumptech.glide.Glide;
 import com.example.mvvm_note.R;
 import com.example.mvvm_note.data.model.Weather;
 import com.example.mvvm_note.databinding.FragmentMeteoBinding;
@@ -48,6 +49,17 @@ public class MeteoFragment extends Fragment {
                     R.string.format_details,
                     meteo.getDescription(),
                     meteo.getMain().getHumidite()));
+            String icone = meteo.getIcone();
+            if (icone.isEmpty()) {
+                binding.imageMeteo.setVisibility(View.GONE);
+            } else {
+                Glide.with(this)
+                        .load("https://openweathermap.org/payload/api/media/file/" + icone + ".png")
+                        .into(binding.imageMeteo);
+                binding.imageMeteo.setContentDescription(meteo.getDescription());
+                binding.imageMeteo.setVisibility(View.VISIBLE);
+            }
+
         });
 
         // Erreur : on affiche le message, ou on le masque (null)
