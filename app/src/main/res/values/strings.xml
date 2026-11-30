@@ -25,4 +25,13 @@
     <string name="aqi_5">Très mauvais</string>
     <string name="aqi_inconnu">Inconnue</string>
     <string name="format_pm25">PM2,5 : %1$.1f µg/m³</string>
+
+    <!-- Écran avis sur la séance -->
+    <string name="button_avis_seance">Avis séance</string>
+    <string name="title_avis_seance">Avis sur la séance</string>
+    <string name="avis_seance_terre">Séance sur terre</string>
+    <string name="avis_seance_eau">Séance sur eau</string>
+    <string name="avis_maintenue">Maintenue</string>
+    <string name="avis_annulee">Annulée</string>
+    <string name="avis_donnees_manquantes">Données météo ou qualité de l\'air indisponibles. Appuyez sur « Actualiser » depuis l\'accueil.</string>
 </resources>

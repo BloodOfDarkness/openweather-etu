@@ -106,4 +106,11 @@
             android:layout_weight="1"
             android:text="@string/details" />
     </LinearLayout>
+
+    <Button
+        android:id="@+id/button_avis_seance"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/button_avis_seance" />
 </LinearLayout>

@@ -105,6 +105,12 @@ public class MeteoFragment extends Fragment {
             NavHostFragment.findNavController(this).navigate(action);
         });
 
+        binding.buttonAvisSeance.setOnClickListener(v -> {
+            NavDirections action =
+                    MeteoFragmentDirections.actionMeteoFragmentToAvisSeanceFragment();
+            NavHostFragment.findNavController(this).navigate(action);
+        });
+
     }
     @Override
     public void onDestroyView() {
