@@ -13,6 +13,8 @@ import androidx.navigation.fragment.NavHostFragment;
 
 import com.bumptech.glide.Glide;
 import com.example.mvvm_note.R;
+import com.example.mvvm_note.data.model.AirPollution;
+import com.example.mvvm_note.data.model.AirPollutionItem;
 import com.example.mvvm_note.data.model.Weather;
 import com.example.mvvm_note.databinding.FragmentMeteoBinding;
 import com.example.mvvm_note.viewmodel.MeteoViewModel;
@@ -60,6 +62,22 @@ public class MeteoFragment extends Fragment {
                 binding.imageMeteo.setVisibility(View.VISIBLE);
             }
 
+        });
+
+        // Qualité de l'air : libellé de l'indice + concentration PM2,5
+        viewModel.getAir().observe(getViewLifecycleOwner(), air -> {
+            AirPollutionItem item = air.getPremier();
+            if (item == null || item.getMain() == null
+                    || item.getComponents() == null) {
+                binding.textAqi.setText(R.string.aqi_inconnu);
+                binding.textPm25.setText("");
+                return;
+            }
+            binding.textAqi.setText(AirPollution.libelleAqi(
+                    item.getMain().getAqi()));
+            binding.textPm25.setText(getString(
+                    R.string.format_pm25,
+                    item.getComponents().getPm25()));
         });
 
         // Erreur : on affiche le message, ou on le masque (null)

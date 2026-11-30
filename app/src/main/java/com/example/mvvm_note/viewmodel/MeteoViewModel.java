@@ -3,6 +3,7 @@ package com.example.mvvm_note.viewmodel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.ViewModel;
 
+import com.example.mvvm_note.data.model.AirPollution;
 import com.example.mvvm_note.data.model.Forecast;
 import com.example.mvvm_note.data.model.Weather;
 import com.example.mvvm_note.data.repository.MeteoRepository;
@@ -33,6 +34,10 @@ public class MeteoViewModel extends ViewModel {
         return repository.getPrevisions();
     }
 
+    public LiveData<AirPollution> getAir() {
+        return repository.getAir();
+    }
+
     public LiveData<String> getErreur() {
         return repository.getErreur();
     }
@@ -40,7 +45,7 @@ public class MeteoViewModel extends ViewModel {
     public void actualiser() {
         repository.charger(ANNECY_LAT, ANNECY_LON);
         repository.previsionsCinqJours(ANNECY_LAT, ANNECY_LON);
-
+        repository.chargerAir(ANNECY_LAT, ANNECY_LON);
     }
 }
 
